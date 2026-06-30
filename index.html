@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تطبيق الرعاية الطبية الذكي</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div id="app-container">
+        <!-- الواجهة الأولى: Splash Screen -->
+        <section id="splash-screen" class="screen active">
+            <div class="splash-content">
+                <div class="logo-container">
+                    <i class="fas fa-heartbeat"></i>
+                </div>
+                <h1>صحتك أولاً</h1>
+                <p>عناية ذكية لمؤشراتك الحيوية</p>
+            </div>
+        </section>
+
+        <!-- الواجهة الثانية: Login / Sign Up -->
+        <section id="auth-screen" class="screen">
+            <div class="auth-container">
+                <div class="tabs">
+                    <button id="login-tab" class="tab-btn active">تسجيل الدخول</button>
+                    <button id="signup-tab" class="tab-btn">حساب جديد</button>
+                </div>
+                
+                <form id="login-form" class="auth-form active">
+                    <h2>مرحباً بك مجدداً</h2>
+                    <input type="email" placeholder="البريد الإلكتروني" required>
+                    <input type="password" placeholder="كلمة المرور" required>
+                    <button type="submit" class="main-btn">دخول</button>
+                </form>
+
+                <form id="signup-form" class="auth-form">
+                    <h2>إنشاء حساب طبي</h2>
+                    <input type="text" placeholder="الاسم الكامل" required>
+                    <input type="email" placeholder="البريد الإلكتروني" required>
+                    <input type="password" placeholder="كلمة المرور" required>
+                    <input type="text" placeholder="رقم المريض (اختياري)">
+                    <button type="submit" class="main-btn">إنشاء الحساب</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- الواجهة الثالثة: OTP Verification -->
+        <section id="otp-screen" class="screen">
+            <div class="otp-container">
+                <i class="fas fa-shield-alt screen-icon"></i>
+                <h2>تأكيد الحساب</h2>
+                <p>أدخل الرمز المرسل إلى بريدك الإلكتروني</p>
+                <div class="otp-inputs">
+                    <input type="text" maxlength="1" class="otp-input">
+                    <input type="text" maxlength="1" class="otp-input">
+                    <input type="text" maxlength="1" class="otp-input">
+                    <input type="text" maxlength="1" class="otp-input">
+                </div>
+                <button id="verify-otp-btn" class="main-btn">تفعيل</button>
+                <p class="resend-text">لم يصلك الرمز؟ <a href="#">إعادة إرسال</a></p>
+            </div>
+        </section>
+
+        <!-- الواجهة الرابعة: Medical Profile -->
+        <section id="profile-screen" class="screen">
+            <div class="profile-container">
+                <h2>إعداد الملف الطبي</h2>
+                <div class="profile-form">
+                    <div class="form-row">
+                        <input type="number" placeholder="العمر">
+                        <select>
+                            <option value="" disabled selected>الجنس</option>
+                            <option value="male">ذكر</option>
+                            <option value="female">أنثى</option>
+                        </select>
+                    </div>
+                    <div class="form-row">
+                        <input type="number" placeholder="الطول (سم)">
+                        <input type="number" placeholder="الوزن (كجم)">
+                    </div>
+                    <select>
+                        <option value="" disabled selected>فصيلة الدم</option>
+                        <option>A+</option><option>A-</option>
+                        <option>B+</option><option>B-</option>
+                        <option>O+</option><option>O-</option>
+                        <option>AB+</option><option>AB-</option>
+                    </select>
+                    <textarea placeholder="الأمراض المزمنة"></textarea>
+                    <textarea placeholder="الحساسية"></textarea>
+                    <textarea placeholder="الأدوية المستخدمة"></textarea>
+                    <input type="text" placeholder="جهة اتصال للطوارئ (رقم الهاتف)">
+                    <button id="save-profile-btn" class="main-btn">حفظ ومتابعة</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- الواجهة الخامسة: Robot Connection -->
+        <section id="robot-screen" class="screen">
+            <div class="robot-container">
+                <div class="robot-animation">
+                    <i class="fas fa-robot robot-icon"></i>
+                    <div class="pulse-ring"></div>
+                </div>
+                <h2>ربط الروبوت الطبي</h2>
+                <p>يرجى التأكد من تشغيل الروبوت لربطه بالتطبيق</p>
+                <div id="connection-status" class="status-box">جاري البحث عن أجهزة...</div>
+                <button id="connect-robot-btn" class="main-btn">اتصال بالجهاز</button>
+            </div>
+        </section>
+
+        <!-- الصفحة الرئيسية (بعد الربط) -->
+        <section id="main-screen" class="screen">
+            <div class="main-dashboard">
+                <header>
+                    <span>مرحباً، أحمد محمد</span>
+                    <i class="fas fa-user-circle"></i>
+                </header>
+
+                <!-- المؤشرات الحيوية الرئيسية -->
+                <div class="vitals-grid">
+                    <div class="vital-card">
+                        <i class="fas fa-heartbeat"></i>
+                        <h3>نبض القلب</h3>
+                        <p><span id="heart-rate">--</span> bpm</p>
+                    </div>
+                    <div class="vital-card">
+                        <i class="fas fa-thermometer-half"></i>
+                        <h3>الحرارة</h3>
+                        <p><span id="temp">--</span> °C</p>
+                    </div>
+                    <div class="vital-card">
+                        <i class="fas fa-tint"></i>
+                        <h3>الأكسجين</h3>
+                        <p><span id="oxygen">--</span> %</p>
+                    </div>
+                </div>
+
+                <!-- قسم التقرير اليومي -->
+                <div class="report-section">
+                    <h3>
+                        <i class="fas fa-file-medical-alt"></i>
+                        ملخص التقرير اليومي
+                    </h3>
+                    <div class="report-item">
+                        <span class="report-label">متوسط نبض القلب</span>
+                        <span class="report-value" id="avg-heart-rate">72 bpm</span>
+                    </div>
+                    <div class="report-item">
+                        <span class="report-label">أعلى درجة حرارة</span>
+                        <span class="report-value" id="max-temp">37.2 °C</span>
+                    </div>
+                    <div class="report-item">
+                        <span class="report-label">أقل درجة حرارة</span>
+                        <span class="report-value" id="min-temp">36.8 °C</span>
+                    </div>
+                    <div class="report-item">
+                        <span class="report-label">متوسط الأكسجين</span>
+                        <span class="report-value" id="avg-oxygen">98 %</span>
+                    </div>
+                    <div class="report-item">
+                        <span class="report-label">حالة الصحة</span>
+                        <span class="report-value" style="color: var(--medical-green);">ممتازة</span>
+                    </div>
+                </div>
+
+                <!-- مؤشر الاتصال -->
+                <div class="status-indicator">
+                    <span class="dot online"></span> 
+                    <span>الروبوت متصل</span>
+                </div>
+            </div>
+        </section>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
